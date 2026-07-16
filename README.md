@@ -117,14 +117,12 @@ Với đa số tình huống, hãy bắt đầu bằng `smart_query`. Nếu cầ
 
 ONNX thuộc `MQL5_HELP`, không thuộc `Neural_Networks_Book`. Với Neural book, dùng các query như `GPT transformer self attention`, `perceptron`, `attention`, `OpenCL neural network`.
 
-## Tài liệu bổ sung
+## Hướng dẫn bổ sung
 
 - `QUICK_START_SMART_QUERY.md`: hướng dẫn bắt đầu nhanh.
 - `SMART_QUERY_GUIDE.md`: hướng dẫn chi tiết về `smart_query`.
 - `AI_USAGE_GUIDE.md`: cách dùng với trợ lý lập trình khi sửa lỗi compile.
 - `ERROR_COLLECTION_GUIDE.md`: cách dùng error DB cục bộ.
-- `docs/implementation_plan.md`: kế hoạch triển khai và tiêu chí hoàn tất.
-- `CODE_REVIEW.md`: ghi chú review kỹ thuật.
 
 ## Kiểm thử và build
 

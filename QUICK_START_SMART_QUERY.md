@@ -4,7 +4,7 @@ Tài liệu này giúp kiểm tra nhanh tool `smart_query` sau khi cài MCP serv
 
 ## Bước 1: Kiểm tra cấu hình MCP
 
-Hãy cài bằng npm package có pin phiên bản; không dùng `npx github:...`. Tool sẽ xuất hiện sau khi MCP client khởi động lại.
+Hãy cài bằng npm package có pin phiên bản để dùng đúng bản đã kiểm thử. Tool sẽ xuất hiện sau khi MCP client khởi động lại.
 
 Ví dụ cấu hình:
 
@@ -13,7 +13,7 @@ Ví dụ cấu hình:
   "mcpServers": {
     "mql5-ea": {
       "command": "npx",
-      "args": ["-y", "mql5-ea-mcp@1.4.0"]
+      "args": ["-y", "mql5-ea-mcp@1.4.1"]
     }
   }
 }

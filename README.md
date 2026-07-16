@@ -28,13 +28,11 @@ Ví dụ cấu hình MCP:
   "mcpServers": {
     "mql5-ea": {
       "command": "npx",
-      "args": ["-y", "mql5-ea-mcp@1.4.0"]
+      "args": ["-y", "mql5-ea-mcp@1.4.1"]
     }
   }
 }
 ```
-
-Luôn pin phiên bản như trên cho học viên. Không dùng `npx github:...`: Git dependency phải tải và chuẩn bị toàn bộ source, làm cold start chậm và khó tái lập.
 
 Khi phát triển local:
 

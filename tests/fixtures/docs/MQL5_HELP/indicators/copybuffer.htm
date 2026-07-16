@@ -1,0 +1,23 @@
+<html>
+  <head><title>CopyBuffer</title></head>
+  <body>
+    <table><tr><td class="nav"><a class="h_m" href="index.htm">MQL5 Reference</a> / <a class="h_m" href="series.htm">Timeseries and Indicators Access</a>/ CopyBuffer</td></tr></table>
+    <div id="help">
+      <p class="p_H1"><span class="f_H1">CopyBuffer</span></p>
+      <p class="p_Function"><span class="f_Function">Gets data of a specified buffer of a certain indicator in the necessary quantity.</span></p>
+      <p class="p_BoldTitles"><span class="f_BoldTitles">Call by the first position and the number of required elements</span></p>
+      <p class="p_CodeExample"><span class="f_Keywords">int&nbsp;&nbsp;</span><span class="f_Functions">CopyBuffer</span><span class="f_CodeExample">(</span>
+      <br><span class="f_Keywords">int</span><span class="f_Param"> indicator_handle</span><span class="f_Comments"> // indicator handle</span>
+      <br><span class="f_Keywords">int</span><span class="f_Param"> buffer_num</span><span class="f_Comments"> // indicator buffer number</span>
+      <br><span class="f_Keywords">int</span><span class="f_Param"> start_pos</span><span class="f_Comments"> // start position</span>
+      <br><span class="f_Keywords">int</span><span class="f_Param"> count</span><span class="f_Comments"> // amount to copy</span>
+      <br><span class="f_Keywords">double</span><span class="f_Param"> buffer[]</span><span class="f_Comments"> // target array to copy</span>
+      <br><span class="f_CodeExample">);</span></p>
+      <p class="p_BoldTitles"><span class="f_BoldTitles">Parameters</span></p>
+      <p class="p_FunctionParameter"><span class="f_FunctionParameter">indicator_handle</span></p>
+      <p class="p_ParameterDesrciption"><span class="f_ParameterDesrciption">[in] The indicator handle, returned by the corresponding indicator function.</span></p>
+      <p class="p_BoldTitles"><span class="f_BoldTitles">Note</span></p>
+      <p class="p_FunctionRemark"><span class="f_FunctionRemark">When requesting data from the indicator, if requested timeseries are not yet built, the function will immediately return -1.</span></p>
+    </div>
+  </body>
+</html>

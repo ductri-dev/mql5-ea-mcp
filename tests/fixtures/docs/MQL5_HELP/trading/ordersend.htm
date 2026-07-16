@@ -1,0 +1,29 @@
+<html>
+  <head><title>OrderSend</title></head>
+  <body>
+    <table><tr><td class="nav"><a class="h_m" href="index.htm">MQL5 Reference</a> / <a class="h_m" href="trading.htm">Trade Functions</a>/ OrderSend</td></tr></table>
+    <div id="help">
+      <p class="p_H1"><span class="f_H1">OrderSend</span></p>
+      <p class="p_Function"><span class="f_Function">The OrderSend() function is used for executing trade operations by sending requests to a trade server.</span></p>
+      <div><table><tr><td>
+        <p class="p_CodeExample"><span class="f_Keywords">bool&nbsp;&nbsp;</span><span class="f_Functions">OrderSend</span><span class="f_CodeExample">(</span>
+        <br><span class="f_Keywords">MqlTradeRequest&amp;</span><span class="f_Param"> request</span><span class="f_Comments"> // query structure</span>
+        <br><span class="f_Keywords">MqlTradeResult&amp;</span><span class="f_Param"> result</span><span class="f_Comments"> // structure of the answer</span>
+        <br><span class="f_CodeExample">);</span></p>
+      </td></tr></table></div>
+      <p class="p_BoldTitles"><span class="f_BoldTitles">Parameters</span></p>
+      <p class="p_FunctionParameter"><span class="f_FunctionParameter">request</span></p>
+      <p class="p_ParameterDesrciption"><span class="f_ParameterDesrciption">[in] Pointer to a structure of MqlTradeRequest type.</span></p>
+      <p class="p_FunctionParameter"><span class="f_FunctionParameter">result</span></p>
+      <p class="p_ParameterDesrciption"><span class="f_ParameterDesrciption">[in,out] Pointer to a structure of MqlTradeResult type.</span></p>
+      <p class="p_BoldTitles"><span class="f_BoldTitles">Return Value</span></p>
+      <p class="p_FunctionRemark"><span class="f_FunctionRemark">Returns true after successful basic checks. This is not a sign of successful execution of a trade operation.</span></p>
+      <p class="p_BoldTitles"><span class="f_BoldTitles">Note</span></p>
+      <p class="p_FunctionRemark"><span class="f_FunctionRemark">Check the retcode field of the MqlTradeResult structure.</span></p>
+      <p class="p_Text"><span class="f_Text" style="font-weight: bold;">Example:</span></p>
+      <p class="p_CodeExample"><span class="f_CodeExample">MqlTradeRequest request={};</span>
+      <br><span class="f_CodeExample">MqlTradeResult result={};</span>
+      <br><span class="f_CodeExample">OrderSend(request,result);</span></p>
+    </div>
+  </body>
+</html>

@@ -10,7 +10,7 @@ import { listTools, callTool, closeDocsDb } from "./mcp-tools.js";
 import { closeErrorDb } from "./error-db.js";
 const server = new Server({
     name: "mql5-ea-mcp",
-    version: "1.3.0",
+    version: "1.4.0",
 }, {
     capabilities: {
         tools: {},

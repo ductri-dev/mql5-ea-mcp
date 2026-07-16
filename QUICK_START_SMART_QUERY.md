@@ -4,7 +4,7 @@ Tài liệu này giúp kiểm tra nhanh tool `smart_query` sau khi cài MCP serv
 
 ## Bước 1: Kiểm tra cấu hình MCP
 
-Nếu bạn đã cấu hình server bằng `npx github:...`, không cần đổi cấu hình. Tool mới sẽ xuất hiện sau khi MCP client khởi động lại.
+Hãy cài bằng npm package có pin phiên bản; không dùng `npx github:...`. Tool sẽ xuất hiện sau khi MCP client khởi động lại.
 
 Ví dụ cấu hình:
 
@@ -13,11 +13,13 @@ Ví dụ cấu hình:
   "mcpServers": {
     "mql5-ea": {
       "command": "npx",
-      "args": ["github:ductri-dev/mql5-ea-mcp"]
+      "args": ["-y", "mql5-ea-mcp@1.4.0"]
     }
   }
 }
 ```
+
+Package phát hành đã có sẵn SQLite index. Lần chạy đầu chỉ tạo cache cục bộ, không phải index toàn bộ tài liệu trên máy của bạn.
 
 ## Bước 2: Khởi động lại MCP client
 

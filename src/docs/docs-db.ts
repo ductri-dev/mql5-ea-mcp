@@ -247,6 +247,11 @@ export class DocsDatabase {
     `).all(`%${query}%`, limit) as SearchResult[];
   }
 
+  countDocuments(): number {
+    const row = this.db.prepare("SELECT COUNT(*) as count FROM documents").get() as { count: number };
+    return row.count;
+  }
+
   getById(docId: string): ExtractedDoc | undefined {
     const row = this.db.prepare("SELECT * FROM documents WHERE doc_id = ?").get(docId) as any;
     if (!row) return undefined;

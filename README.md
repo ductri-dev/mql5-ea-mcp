@@ -28,26 +28,34 @@ Ví dụ cấu hình MCP:
   "mcpServers": {
     "mql5-ea": {
       "command": "npx",
-      "args": ["github:ductri-dev/mql5-ea-mcp"]
+      "args": ["-y", "mql5-ea-mcp@1.4.0"]
     }
   }
 }
 ```
+
+Luôn pin phiên bản như trên cho học viên. Không dùng `npx github:...`: Git dependency phải tải và chuẩn bị toàn bộ source, làm cold start chậm và khó tái lập.
 
 Khi phát triển local:
 
 ```powershell
 npm install
 npm run build
+npm run build:index
 node build/index.js
 ```
 
 ## Dữ liệu cục bộ
 
-- Docs index: `~/.mql5-ea-mcp/docs_index.db`
+- Docs index: `~/.mql5-ea-mcp/indexes/docs-v<schema>-<corpus-hash>.sqlite`
 - Error DB: `~/.mql5-ea-mcp/mql5_errors.db`
 
-Lần gọi tool đầu tiên có thể mất thêm thời gian vì server kiểm tra metadata tài liệu và rebuild index nếu cần.
+Khi publish, package npm chứa sẵn SQLite index. Lần chạy đầu chỉ copy index này vào cache người dùng; các truy vấn sau không scan hay parse tài liệu HTML. Khi nâng phiên bản corpus, server tự tạo cache mới theo manifest; cache cũ có thể xóa an toàn khi không còn cần.
+
+Biến môi trường dành cho development/test:
+
+- `MQL5_EA_DATA_DIR`: thay thư mục chứa `docs_index.sqlite` và manifest đã build.
+- `MQL5_EA_CACHE_DIR`: thay thư mục cache index cục bộ.
 
 ## Danh sách tool
 
@@ -128,6 +136,7 @@ ONNX thuộc `MQL5_HELP`, không thuộc `Neural_Networks_Book`. Với Neural bo
 
 ```powershell
 npm run build
+npm run build:index
 npm test
 ```
 
@@ -136,10 +145,11 @@ Kết quả mong đợi:
 - TypeScript build thành công.
 - Vitest pass toàn bộ test.
 - `build/` được refresh sau khi sửa TypeScript.
+- `data/docs_index.sqlite` và `data/docs_index.manifest.json` được tạo trước khi đóng gói/phát hành.
 
 ## Ghi chú phát triển
 
 - Project dùng `better-sqlite3`, SQLite FTS5, Cheerio và Vitest.
 - `package-lock.json` hiện không được commit vì `.gitignore` đang ignore lockfile.
 - Error DB là dữ liệu người dùng, không lưu trong repo.
-- Docs index chỉ là cache cục bộ, có thể rebuild từ tài liệu trong repo.
+- Tài liệu HTML chỉ là input cho release build. Chạy `npm pack --dry-run` để kiểm tra tarball chỉ chứa `build/`, `data/`, README và LICENSE.

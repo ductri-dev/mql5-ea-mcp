@@ -1,7 +1,6 @@
 import { fileURLToPath } from "url";
 import { dirname, resolve, join } from "path";
 import { homedir } from "os";
-import { existsSync, mkdirSync } from "fs";
 import { DocsDatabase } from "./docs/docs-db.js";
 import { SearchEngine } from "./docs/search-engine.js";
 import { SmartQueryEngine } from "./smart-query.js";
@@ -10,6 +9,7 @@ import { formatSearchResults } from "./docs/formatter.js";
 import { ExtractedDoc } from "./docs/types.js";
 import { truncate } from "./utils/text.js";
 import { parseCompileErrors, migrationHintsFor } from "./error-diagnosis.js";
+import { installPrebuiltIndex } from "./docs/prebuilt-index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -18,30 +18,44 @@ const projectRoot = resolve(__dirname, "..");
 let docsDb: DocsDatabase | null = null;
 let searchEngine: SearchEngine | null = null;
 let smartQueryEngine: SmartQueryEngine | null = null;
+type DocsServices = { db: DocsDatabase; engine: SearchEngine; smart: SmartQueryEngine };
+let docsInitPromise: Promise<DocsServices> | null = null;
 
-async function initDocs(): Promise<{ db: DocsDatabase; engine: SearchEngine; smart: SmartQueryEngine }> {
+async function initDocs(): Promise<DocsServices> {
   if (docsDb && searchEngine && smartQueryEngine) {
     return { db: docsDb, engine: searchEngine, smart: smartQueryEngine };
   }
 
-  const configDir = join(homedir(), ".mql5-ea-mcp");
-  if (!existsSync(configDir)) {
-    mkdirSync(configDir, { recursive: true });
+  docsInitPromise ??= initDocsOnce().catch((error) => {
+    docsInitPromise = null;
+    throw error;
+  });
+  return docsInitPromise;
+}
+
+async function initDocsOnce(): Promise<DocsServices> {
+  const dataDir = process.env.MQL5_EA_DATA_DIR ?? join(projectRoot, "data");
+  const cacheRoot = process.env.MQL5_EA_CACHE_DIR ?? join(homedir(), ".mql5-ea-mcp");
+  const installedIndex = await installPrebuiltIndex({
+    dataDir,
+    cacheDir: join(cacheRoot, "indexes"),
+  });
+
+  const database = new DocsDatabase(installedIndex.dbPath);
+  if (database.countDocuments() !== installedIndex.manifest.documentCount) {
+    database.close();
+    throw new Error(
+      `Prebuilt index document count does not match its manifest at ${installedIndex.dbPath}. Reinstall mql5-ea-mcp.`
+    );
   }
-  const dbPath = join(configDir, "docs_index.db");
 
-  docsDb = new DocsDatabase(dbPath);
-  const status = await docsDb.rebuildIfNeeded(projectRoot);
-  if (status.rebuilt) {
-    console.error(`📚 Docs index rebuilt: ${status.count} documents at ${dbPath}`);
-  } else {
-    console.error(`📚 Docs index loaded: ${status.count} documents at ${dbPath}`);
-  }
+  docsDb = database;
+  searchEngine = new SearchEngine(database);
+  smartQueryEngine = new SmartQueryEngine(searchEngine, database);
+  const action = installedIndex.installed ? "installed" : "loaded";
+  console.error(`📚 Prebuilt docs index ${action}: ${installedIndex.manifest.documentCount} documents at ${installedIndex.dbPath}`);
 
-  searchEngine = new SearchEngine(docsDb);
-  smartQueryEngine = new SmartQueryEngine(searchEngine, docsDb);
-
-  return { db: docsDb, engine: searchEngine, smart: smartQueryEngine };
+  return { db: database, engine: searchEngine, smart: smartQueryEngine };
 }
 
 export function closeDocsDb(): void {
@@ -51,6 +65,7 @@ export function closeDocsDb(): void {
     searchEngine = null;
     smartQueryEngine = null;
   }
+  docsInitPromise = null;
 }
 
 function formatDocFull(doc: ExtractedDoc): string {

@@ -198,6 +198,10 @@ export class DocsDatabase {
       LIMIT ?
     `).all(`%${query}%`, limit);
     }
+    countDocuments() {
+        const row = this.db.prepare("SELECT COUNT(*) as count FROM documents").get();
+        return row.count;
+    }
     getById(docId) {
         const row = this.db.prepare("SELECT * FROM documents WHERE doc_id = ?").get(docId);
         if (!row)
